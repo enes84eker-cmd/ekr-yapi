@@ -49,6 +49,32 @@ p{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .live{display:inline-flex;align-items:center;gap:11px;border:1px solid rgba(74,222,128,.5);background:rgba(11,11,12,.7);border-radius:6px;padding:8px 14px;font-weight:600;font-size:15px}
 .grid a .led{position:absolute;top:12px;right:12px;width:9px;height:9px;z-index:1}
 </style>
+<style>
+/* Butonlar: yuvarlak, sağda sallanan ikon */
+.btn{border:0;border-radius:99px;min-height:54px;padding:0 6px 0 22px;gap:14px;justify-content:space-between}
+.btn::after{content:"";flex:none;width:42px;height:42px;border-radius:50%;background:#fff center/21px no-repeat;animation:ring 2.2s ease-in-out infinite}
+.btn.w::after{background-color:#d92018}
+.btn.o{background:#2b2b30}.btn.o:hover{background:#3a3a41}
+.btn[href^="tel:"]::after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d92018%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%204h4l2%205l-2.5%201.5a11%2011%200%200%200%205%205l1.5-2.5l5%202v4a2%202%200%200%201-2%202a16%2016%200%200%201-15-15a2%202%200%200%201%202-2%22/%3E%3C/svg%3E")}
+.btn.w[href^="tel:"]::after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%204h4l2%205l-2.5%201.5a11%2011%200%200%200%205%205l1.5-2.5l5%202v4a2%202%200%200%201-2%202a16%2016%200%200%201-15-15a2%202%200%200%201%202-2%22/%3E%3C/svg%3E")}
+.btn[data-wa]::after,.btn[href*="wa.me"]::after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d92018%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2021l1.65-3.8a9%209%200%201%201%203.4%202.9z%22/%3E%3Cpath%20d%3D%22M9%2010a.5.5%200%200%200%201%200v-1a.5.5%200%200%200-1%200v1a5%205%200%200%200%205%205h1a.5.5%200%200%200%200-1h-1a.5.5%200%200%200%200%201%22/%3E%3C/svg%3E")}
+.btn.w[data-wa]::after,.btn.w[href*="wa.me"]::after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2021l1.65-3.8a9%209%200%201%201%203.4%202.9z%22/%3E%3Cpath%20d%3D%22M9%2010a.5.5%200%200%200%201%200v-1a.5.5%200%200%200-1%200v1a5%205%200%200%200%205%205h1a.5.5%200%200%200%200-1h-1a.5.5%200%200%200%200%201%22/%3E%3C/svg%3E")}
+.btn[href*="maps"]::after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d92018%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2211%22%20r%3D%223%22/%3E%3Cpath%20d%3D%22M17.7%2016.7L12%2022l-5.7-5.3a8%208%200%201%201%2011.4%200z%22/%3E%3C/svg%3E")}
+#sf .btn::after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d92018%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%227%22/%3E%3Cpath%20d%3D%22M21%2021l-6-6%22/%3E%3C/svg%3E")}
+@keyframes ring{0%,62%,100%{transform:rotate(0)}68%{transform:rotate(-16deg)}75%{transform:rotate(14deg)}82%{transform:rotate(-10deg)}90%{transform:rotate(6deg)}}
+.find form{border-radius:99px}.find input{border-radius:99px}
+#sf .btn{min-height:50px;padding:0 5px 0 18px;gap:10px}#sf .btn::after{width:38px;height:38px;background-size:19px}
+header .btn{min-height:48px;padding:0 5px 0 18px;gap:12px}header .btn::after{width:38px;height:38px;background-size:19px}
+@media(max-width:820px){header .btn{min-height:42px;padding:0 4px 0 13px;gap:8px;font-size:14px}header .btn::after{width:34px;height:34px;background-size:17px}
+#sf .btn{min-height:46px;padding:0 4px 0 14px;gap:8px}}
+@media(max-width:360px){header .btn{font-size:13px;padding-left:10px}.row .btn{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){.btn::after,.led{animation:none}}
+/* Telefon düzeltmeleri */
+#ana #sf,#ana #sf input{border-radius:99px}
+header .wrap>a:first-child,header .wrap>a:first-child *{white-space:nowrap}
+@media(max-width:820px){header .btn{font-size:13.5px;padding-left:12px;gap:7px}header .btn::after{width:32px;height:32px;background-size:16px}header .wrap{gap:8px}
+#iletisim .row,.db .row{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}#iletisim .row .btn,.db .row .btn{width:100%}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="30 50 560 420"><g fill="none" stroke="#e8261c" stroke-width="25"><path d="M50 208 312 74l262 134"/><path d="M188 364V212l124-60 125 60v152M312 152v300"/></g></symbol></svg>
